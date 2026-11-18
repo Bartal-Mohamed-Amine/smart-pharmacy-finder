@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Pharmacy Finder - Stock Results (Step 5)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: #f8fafc; color: #1e293b; padding-bottom: 50px; }
+        header { background: white; border-bottom: 1px solid #e2e8f0; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: 700; color: #1e3a8a; display: flex; align-items: center; gap: 8px; }
+        .nav-links a { margin-left: 18px; text-decoration: none; color: #475569; font-size: 14px; font-weight: 500; }
+        .nav-links a.active { color: #2563eb; font-weight: 600; }
+        .container { max-width: 1050px; margin: 30px auto; padding: 0 20px; }
+        
+        .search-card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        .search-card h2 { font-size: 18px; margin-bottom: 12px; color: #0f172a; }
+        .search-form { display: flex; gap: 10px; margin-bottom: 15px; }
+        .search-input { flex: 1; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
+        .search-btn { background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .search-btn:hover { background: #1d4ed8; }
+        
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .pill-label { font-size: 13px; color: #64748b; font-weight: 500; }
+        .pill { display: inline-block; padding: 4px 10px; background: #eff6ff; color: #1d4ed8; border-radius: 16px; font-size: 12px; font-weight: 500; text-decoration: none; }
+        .pill:hover { background: #dbeafe; }
+
+        .alert-success { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; padding: 12px 18px; border-radius: 8px; margin-bottom: 25px; font-size: 14px; font-weight: 500; }
+
+        .section-header { font-size: 20px; font-weight: 700; margin: 25px 0 15px; display: flex; align-items: center; gap: 10px; }
+        .badge-available { background: #dcfce7; color: #15803d; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+        .badge-unavailable { background: #fee2e2; color: #b91c1c; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+
+        .med-card { background: white; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 20px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .med-header { padding: 16px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+        .med-name { font-size: 17px; font-weight: 700; color: #0f172a; }
+        .pharmacy-count { font-size: 13px; color: #64748b; font-weight: 500; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 12px 20px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        th { font-size: 12px; text-transform: uppercase; color: #64748b; letter-spacing: 0.05em; font-weight: 600; background: #f8fafc; }
+        tr:hover { background-color: #f8fafc; }
+        .stock-tag { display: inline-block; padding: 3px 8px; border-radius: 6px; font-weight: 600; font-size: 12px; background: #dcfce7; color: #166534; }
+        .coord { font-family: monospace; color: #0284c7; font-size: 13px; }
+
+        .notify-box { padding: 20px; background: #fffaf0; border-left: 4px solid #f59e0b; }
+        .notify-text { font-size: 14px; color: #92400e; margin-bottom: 12px; line-height: 1.5; }
+        .notify-form { display: flex; gap: 10px; max-width: 500px; }
+        .notify-input { flex: 1; padding: 9px 12px; border: 1px solid #fcd34d; border-radius: 6px; font-size: 14px; }
+        .notify-btn { background: #d97706; color: white; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .notify-btn:hover { background: #b45309; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span>💊 Smart Pharmacy Finder</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Pharmacies (Step 3)</a>
+            <a href="/results" class="active">Stock Search (Step 5)</a>
+            <a href="/api/stock/search?medicines=Doliprane,Amoxicillin,Ozempic" target="_blank">REST API</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Notification Success Alert -->
+        <div th:if="${notificationSuccess}" class="alert-success">
+            ✅ <span th:text="${notificationSuccess}">Notification registered!</span>
+        </div>
+
+        <!-- Search Form -->
+        <div class="search-card">
+            <h2>🔍 Search Medicine Stock Across Pharmacies</h2>
+            <form action="/results" method="get" class="search-form">
+                <input type="text" name="query" class="search-input" 
+                       placeholder="Enter medicine names separated by commas (e.g. Doliprane, Amoxicillin, Ozempic)..."
+                       th:value="${#strings.arrayJoin(searchedMedicines, ', ')}">
+                <button type="submit" class="search-btn">Search Stock</button>
+            </form>
+            <div class="pills">
+                <span class="pill-label">Quick test examples:</span>
+                <a href="/results?query=Doliprane,Amoxicillin,Ozempic" class="pill">Doliprane, Amoxicillin, Ozempic (Mixed)</a>
+                <a href="/results?query=Spasfon,Ventoline" class="pill">Spasfon, Ventoline (Available)</a>
+                <a href="/results?query=Ozempic" class="pill">Ozempic (Unavailable / Out of Stock)</a>
+            </div>
+        </div>
+
+        <!-- 1. AVAILABLE MEDICINES SECTION -->
+        <div class="section-header">
+            <span>Available Medicines</span>
+            <span class="badge-available" th:text="${#lists.size(available)} + ' found'">0 found</span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(available)}" style="padding: 20px; background: white; border-radius: 8px; color: #64748b; font-size: 14px;">
+            No available medicines match your search.
+        </div>
+
+        <div th:each="med : ${available}" class="med-card">
+            <div class="med-header">
+                <span class="med-name" th:text="'💊 ' + ${med.medicineName}">Medication Name</span>
+                <span class="pharmacy-count" th:text="${#lists.size(med.pharmacies)} + ' pharmacies have it in stock'">10 pharmacies</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pharmacy</th>
+                        <th>Address</th>
+                        <th>Coordinates (Lat, Lon)</th>
+                        <th>Stock Available</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${med.pharmacies}">
+                        <td style="font-weight: 600;" th:text="${p.pharmacyName}">Pharmacie Agdal</td>
+                        <td th:text="${p.address}">Avenue Fal Ould Oumeir, Rabat</td>
+                        <td class="coord" th:text="${p.lat} + ', ' + ${p.lon}">34.0049, -6.8488</td>
+                        <td><span class="stock-tag" th:text="${p.quantity} + ' in stock'">50 in stock</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 2. UNAVAILABLE MEDICINES SECTION -->
+        <div class="section-header" style="margin-top: 40px;">
+            <span>Unavailable Medicines (Out of Stock)</span>
+            <span class="badge-unavailable" th:text="${#lists.size(unavailable)} + ' unavailable'">0 unavailable</span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(unavailable)}" style="padding: 20px; background: white; border-radius: 8px; color: #64748b; font-size: 14px;">
+            None of your searched medicines are currently out of stock.
+        </div>
+
+        <div th:each="unMed : ${unavailable}" class="med-card" style="border-left: 4px solid #ef4444;">
+            <div class="med-header" style="background: #fef2f2;">
+                <div>
+                    <span class="med-name" style="color: #991b1b;" th:text="'⚠️ ' + ${unMed.medicineName}">Medication Name</span>
+                    <span style="display: block; font-size: 13px; color: #b91c1c; margin-top: 4px;">Currently out of stock across all partner pharmacies in Rabat and Salé.</span>
+                </div>
+            </div>
+            <div class="notify-box">
+                <p class="notify-text">
+                    🔔 <strong>Notify Me When Available:</strong> Enter your email below to receive an automatic notification email via Azure Communication Services as soon as this medicine is restocked.
+                </p>
+                <form action="/notify" method="post" class="notify-form">
+                    <input type="hidden" name="medicationId" th:value="${unMed.medicineId}">
+                    <input type="hidden" name="medicationName" th:value="${unMed.medicineName}">
+                    <input type="email" name="email" class="notify-input" placeholder="Enter your email address..." required>
+                    <button type="submit" class="notify-btn">Notify Me</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 3. NOT FOUND IN CATALOG -->
+        <div th:if="${not #lists.isEmpty(notFound)}" style="margin-top: 30px; padding: 16px 20px; background: #f1f5f9; border-radius: 8px; font-size: 13px; color: #475569;">
+            ℹ️ <strong>Not found in database catalog:</strong> 
+            <span th:text="${#strings.arrayJoin(notFound, ', ')}"></span>
+        </div>
+
+    </div>
+
+</body>
+</html>
