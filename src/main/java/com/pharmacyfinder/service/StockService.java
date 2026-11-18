@@ -105,7 +105,9 @@ public class StockService {
         String sql = "SELECT id, name FROM medications ORDER BY name ASC";
         return jdbcTemplate.queryForList(sql);
     }
-
+    public List<String> getAllMedicineNames() {
+        return jdbcTemplate.queryForList("SELECT name FROM medications", String.class);
+    }
     /**
      * Register an out-of-stock notification request into requests table
      */
