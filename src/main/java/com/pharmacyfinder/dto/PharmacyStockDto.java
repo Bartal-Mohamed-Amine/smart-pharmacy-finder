@@ -8,6 +8,12 @@ public class PharmacyStockDto {
     private Double lon;
     private Integer quantity;
 
+    // Step 6: Azure Maps distance & travel time
+    private Integer distanceMeters;
+    private Integer travelTimeSeconds;
+    private String distanceKmFormatted;
+    private String travelTimeFormatted;
+
     public PharmacyStockDto() {
     }
 
@@ -66,5 +72,48 @@ public class PharmacyStockDto {
 
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
+    }
+
+    public Integer getDistanceMeters() {
+        return distanceMeters;
+    }
+
+    public void setDistanceMeters(Integer distanceMeters) {
+        this.distanceMeters = distanceMeters;
+        if (distanceMeters != null) {
+            if (distanceMeters < 1000) {
+                this.distanceKmFormatted = distanceMeters + " m";
+            } else {
+                this.distanceKmFormatted = String.format("%.1f km", distanceMeters / 1000.0);
+            }
+        }
+    }
+
+    public Integer getTravelTimeSeconds() {
+        return travelTimeSeconds;
+    }
+
+    public void setTravelTimeSeconds(Integer travelTimeSeconds) {
+        this.travelTimeSeconds = travelTimeSeconds;
+        if (travelTimeSeconds != null) {
+            int mins = Math.max(1, (int) Math.round(travelTimeSeconds / 60.0));
+            this.travelTimeFormatted = mins + " min";
+        }
+    }
+
+    public String getDistanceKmFormatted() {
+        return distanceKmFormatted;
+    }
+
+    public void setDistanceKmFormatted(String distanceKmFormatted) {
+        this.distanceKmFormatted = distanceKmFormatted;
+    }
+
+    public String getTravelTimeFormatted() {
+        return travelTimeFormatted;
+    }
+
+    public void setTravelTimeFormatted(String travelTimeFormatted) {
+        this.travelTimeFormatted = travelTimeFormatted;
     }
 }
