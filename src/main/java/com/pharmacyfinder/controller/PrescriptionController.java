@@ -1,10 +1,8 @@
 package com.pharmacyfinder.controller;
 
-import com.pharmacyfinder.dto.StockSearchResult;
 import com.pharmacyfinder.service.DocumentIntelligenceService;
 import com.pharmacyfinder.service.StockService;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -25,9 +23,10 @@ public class PrescriptionController {
     }
 
     /**
-     * Page 1: Upload Prescription form (Roadmap Step 4)
+     * Page 1: Upload Prescription form (Roadmap Page 1 / Step 4)
+     * Maps to both root '/' and '/upload'
      */
-    @GetMapping("/upload")
+    @GetMapping({"/", "/upload"})
     public String showUploadPage() {
         return "upload";
     }

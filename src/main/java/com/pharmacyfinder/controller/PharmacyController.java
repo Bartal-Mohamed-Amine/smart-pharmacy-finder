@@ -19,10 +19,10 @@ public class PharmacyController {
     }
 
     /**
-     * Web page endpoint displaying pharmacies via Thymeleaf (Step 3 test page)
+     * Web page endpoint displaying pharmacies directory via Thymeleaf (Step 3)
      */
-    @GetMapping("/")
-    public String index(Model model) {
+    @GetMapping("/pharmacies")
+    public String listPharmacies(Model model) {
         String sql = "SELECT id, name, address, lat, lon FROM pharmacies ORDER BY id ASC";
         List<Pharmacy> pharmacies = jdbcTemplate.query(sql, (rs, rowNum) -> new Pharmacy(
                 rs.getInt("id"),
