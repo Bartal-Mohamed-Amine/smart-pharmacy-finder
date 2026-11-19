@@ -15,7 +15,17 @@
 - [x] **Step 5: Stock Search** — Query stock per medicine, split into Available & Unavailable, out-of-stock notification queue.
 - [x] **Step 6: Azure Maps Ranking** *(Member C)* — Rank available pharmacies by distance from patient location.
 - [x] **Step 7: Notifications** *(Member C)* — Send restock email alerts via Azure Communication Services.
-- [ ] **Step 8: Deploy to App Service** *(Member D)* — Deploy live on Azure.
+- [x] **Step 8: Deploy to App Service** *(Member D)* — Live on Azure App Service (`pharmacyfinder-2026-app` in Spain Central).
+
+🌐 **Live Production URL:** [https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net](https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net)
+
+---
+
+## ☁️ Live Cloud Pages
+* **Page 1 - Prescription Upload & OCR:** [https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/upload](https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/upload)
+* **Page 2 - Stock & Azure Maps Distance Ranking:** [https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/results](https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/results)
+* **Page 3 - Restock Simulation & Email Alerts:** [https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/restock-simulation](https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/restock-simulation)
+* **Pharmacies Directory (13 Rabat/Salé Pharmacies):** [https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/pharmacies](https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/pharmacies)
 
 ---
 
