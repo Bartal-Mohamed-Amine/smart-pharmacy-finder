@@ -52,6 +52,7 @@
                         <th>Address</th>
                         <th>Latitude</th>
                         <th>Longitude</th>
+                        <th>Location</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -61,6 +62,13 @@
                         <td th:text="${pharmacy.address}">Avenue Hassan II, Rabat</td>
                         <td class="coord" th:text="${pharmacy.lat}">34.020882</td>
                         <td class="coord" th:text="${pharmacy.lon}">-6.841650</td>
+                        <td>
+                            <a th:href="'https://www.google.com/maps/search/?api=1&query=' + ${pharmacy.lat} + ',' + ${pharmacy.lon}" 
+                               target="_blank" 
+                               style="display: inline-block; background: #0284c7; color: white; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none;">
+                               📍 View on Map
+                            </a>
+                        </td>
                     </tr>
                 </tbody>
             </table>
