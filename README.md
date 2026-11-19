@@ -35,8 +35,25 @@
 * **Maven 3.8+**
 * **Spring Boot 3.3.5** (Spring Web, Thymeleaf, JDBC)
 * **Azure SQL Database** (Spain Central, `pharmacydb`)
-* **Azure Document Intelligence** (Spain Central)
+* **Azure Document Intelligence** (Spain Central, `docintel-pharmacy-finder`)
+* **Azure Maps** (Route Directions API & Distance Matrix)
 * **Azure Communication Services** (`pharmacyfinder-acs-2026`)
+* **Azure App Service** (Linux B1, `pharmacyfinder-2026-app` in Spain Central)
+
+---
+
+## 📄 Test Prescriptions Included
+To test the OCR prescription scanning without a physical paper prescription, 3 realistic Moroccan medical prescriptions are included in the repository under [`sample_prescriptions/`](sample_prescriptions/):
+1. **`prescription_1_doliprane_amoxicillin_spasfon.png`** (Dr. Amina Benjelloun — Doliprane, Amoxicillin, Spasfon)
+2. **`prescription_2_ventoline_solupred_aerius.png`** (Dr. Karim Tazi — Ventoline, Solupred, Aerius)
+3. **`prescription_3_augmentin_kardegic_atorvastatin.png`** (Dr. Youssef El Mansouri — Augmentin, Kardegic, Atorvastatin)
+
+---
+
+## 👥 Project Team (UIR)
+* **Mohamed Amine Bartal** (`mohamed-amine.bartal@uir.ac.ma`)
+* **Mohamed Raiss** (`mohamed.raiss@uir.ac.ma`)
+* **Israe Boukri** (`israe.boukri@uir.ac.ma`)
 
 ---
 
