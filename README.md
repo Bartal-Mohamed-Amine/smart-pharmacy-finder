@@ -11,10 +11,10 @@
 - [x] **Step 1: Azure Setup** (Resource Group `rg-pharmacy-finder` in Spain Central, SQL Server, Document Intelligence, Communication Services)
 - [x] **Step 2: Azure SQL Database** (Tables: `pharmacies`, `medications`, `stock`, `requests` + Rabat/Salé seed data)
 - [x] **Step 3: Spring Boot Project & DB Connection** (Maven, Thymeleaf, JDBC, Azure SQL Driver)
-- [ ] **Step 4: Document Intelligence** — Upload prescription image and extract medication names via Azure AI.
+- [x] **Step 4: Document Intelligence** — Upload prescription image and extract medication names via Azure AI.
 - [x] **Step 5: Stock Search** — Query stock per medicine, split into Available & Unavailable, out-of-stock notification queue.
-- [ ] **Step 6: Azure Maps Ranking** *(Member C)* — Rank available pharmacies by distance from patient location.
-- [ ] **Step 7: Notifications** *(Member C)* — Send restock email alerts via Azure Communication Services.
+- [x] **Step 6: Azure Maps Ranking** *(Member C)* — Rank available pharmacies by distance from patient location.
+- [x] **Step 7: Notifications** *(Member C)* — Send restock email alerts via Azure Communication Services.
 - [ ] **Step 8: Deploy to App Service** *(Member D)* — Deploy live on Azure.
 
 ---
