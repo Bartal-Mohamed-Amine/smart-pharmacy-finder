@@ -15,17 +15,17 @@
 - [x] **Step 5: Stock Search** — Query stock per medicine, split into Available & Unavailable, out-of-stock notification queue.
 - [x] **Step 6: Azure Maps Ranking** *(Member C)* — Rank available pharmacies by distance from patient location.
 - [x] **Step 7: Notifications** *(Member C)* — Send restock email alerts via Azure Communication Services.
-- [x] **Step 8: Deploy to App Service** *(Member D)* — Live on Azure App Service (`pharmacyfinder-2026-app` in Spain Central).
+- [x] **Step 8: Deploy to App Service** *(Member D)* — Live on Azure App Service (`pharmacyfinder-bartal-app` in Spain Central).
 
-🌐 **Live Production URL:** [https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net](https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net)
+🌐 **Live Production URL:** [https://pharmacyfinder-bartal-app.azurewebsites.net](https://pharmacyfinder-bartal-app.azurewebsites.net)
 
 ---
 
 ## ☁️ Live Cloud Pages
-* **Page 1 - Prescription Upload & OCR:** [https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/upload](https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/upload)
-* **Page 2 - Stock & Azure Maps Distance Ranking:** [https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/results](https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/results)
-* **Page 3 - Restock Simulation & Email Alerts:** [https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/restock-simulation](https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/restock-simulation)
-* **Pharmacies Directory (13 Rabat/Salé Pharmacies):** [https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/pharmacies](https://pharmacyfinder-2026-app-bpebb2d0cgbgfmb5.spaincentral-01.azurewebsites.net/pharmacies)
+* **Page 1 - Prescription Upload & OCR:** [https://pharmacyfinder-bartal-app.azurewebsites.net/upload](https://pharmacyfinder-bartal-app.azurewebsites.net/upload)
+* **Page 2 - Stock & Azure Maps Distance Ranking:** [https://pharmacyfinder-bartal-app.azurewebsites.net/results](https://pharmacyfinder-bartal-app.azurewebsites.net/results)
+* **Page 3 - Restock Simulation & Email Alerts:** [https://pharmacyfinder-bartal-app.azurewebsites.net/restock-simulation](https://pharmacyfinder-bartal-app.azurewebsites.net/restock-simulation)
+* **Pharmacies Directory (13 Rabat/Salé Pharmacies):** [https://pharmacyfinder-bartal-app.azurewebsites.net/pharmacies](https://pharmacyfinder-bartal-app.azurewebsites.net/pharmacies)
 
 ---
 
@@ -34,11 +34,11 @@
 * **Java 17** (Temurin / OpenJDK 17)
 * **Maven 3.8+**
 * **Spring Boot 3.3.5** (Spring Web, Thymeleaf, JDBC)
-* **Azure SQL Database** (Spain Central, `pharmacydb`)
-* **Azure Document Intelligence** (Spain Central, `docintel-pharmacy-finder`)
+* **Azure SQL Database** (Spain Central, `pharmacyfinder-bartal-2026.database.windows.net`, Basic 5 DTUs Tier)
+* **Azure Document Intelligence** (`doc-ital-formr`)
 * **Azure Maps** (Route Directions API & Distance Matrix)
-* **Azure Communication Services** (`pharmacyfinder-acs-2026`)
-* **Azure App Service** (Linux B1, `pharmacyfinder-2026-app` in Spain Central)
+* **Azure Communication Services** (`pharmacyfinder-acs-bartal`)
+* **Azure App Service** (Linux B1, `pharmacyfinder-bartal-app` in Spain Central)
 
 ---
 
