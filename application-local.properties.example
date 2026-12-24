@@ -1,0 +1,11 @@
+# Copy to application-local.properties and fill in. Never commit the copy.
+spring.datasource.url=jdbc:sqlserver://<server>.database.windows.net:1433;database=pharmacydb;encrypt=true
+spring.datasource.username=
+spring.datasource.password=
+
+# Each of these is optional: without it the feature is switched off or uses a fallback
+docintel.endpoint=
+docintel.key=
+maps.key=
+acs.connection-string=
+acs.sender=
