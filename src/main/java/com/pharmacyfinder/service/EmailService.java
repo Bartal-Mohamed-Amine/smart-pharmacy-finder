@@ -18,14 +18,17 @@ public class EmailService {
     public EmailService(
             @Value("${acs.connection-string}") String connectionString,
             @Value("${acs.sender}") String sender) {
-        log.info("Initializing Azure Communication Services EmailClient with sender: {}", sender);
-        this.client = new EmailClientBuilder()
+        this.client = connectionString.isBlank() ? null : new EmailClientBuilder()
                 .connectionString(connectionString)
                 .buildClient();
         this.sender = sender;
     }
 
     public boolean sendEmail(String to, String subject, String body) {
+        if (client == null) {
+            log.warn("Email is not configured: alert to {} was not sent", to);
+            return false;
+        }
         try {
             log.info("Sending restock alert email from {} to {}: {}", sender, to, subject);
             EmailMessage message = new EmailMessage()

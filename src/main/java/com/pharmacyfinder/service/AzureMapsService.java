@@ -32,7 +32,7 @@ public class AzureMapsService {
                 .connectTimeout(Duration.ofSeconds(4))
                 .build();
         this.objectMapper = new ObjectMapper();
-        log.info("Initialized AzureMapsService with key: {}...", mapsKey != null && mapsKey.length() > 6 ? mapsKey.substring(0, 6) : "none");
+        log.info("Azure Maps routing is {}", mapsKey.isBlank() ? "off: using straight-line distances" : "on");
     }
 
     /**
@@ -46,6 +46,10 @@ public class AzureMapsService {
 
         for (PharmacyStockDto pharmacy : pharmacies) {
             if (pharmacy.getLat() == null || pharmacy.getLon() == null) {
+                continue;
+            }
+            if (mapsKey.isBlank()) {
+                applyGeometricFallback(patientLat, patientLon, pharmacy);
                 continue;
             }
             try {

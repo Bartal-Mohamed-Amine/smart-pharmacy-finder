@@ -20,14 +20,16 @@ public class DocumentIntelligenceService {
     public DocumentIntelligenceService(
             @Value("${docintel.endpoint}") String endpoint,
             @Value("${docintel.key}") String key) {
-        log.info("Initializing Azure Document Intelligence client with endpoint: {}", endpoint);
-        this.client = new DocumentIntelligenceClientBuilder()
+        this.client = endpoint.isBlank() || key.isBlank() ? null : new DocumentIntelligenceClientBuilder()
                 .endpoint(endpoint)
                 .credential(new AzureKeyCredential(key))
                 .buildClient();
     }
 
     public String readText(byte[] fileBytes) {
+        if (client == null) {
+            throw new IllegalStateException("prescription scanning is not configured");
+        }
         var poller = client.beginAnalyzeDocument(
                 "prebuilt-read", new AnalyzeDocumentOptions(fileBytes));
         return poller.getFinalResult().getContent();
