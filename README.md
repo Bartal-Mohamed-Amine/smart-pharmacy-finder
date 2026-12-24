@@ -1,87 +1,53 @@
-# 💊 Smart Pharmacy Finder
+# Smart Pharmacy Finder
 
-> **University Project | Cloud Computing | Java 17, Spring Boot, Azure**
-> 
-> *Upload a prescription, find pharmacies with the medicines, ranked by distance.*
+[![Build and test](https://github.com/Bartal-Mohamed-Amine/smart-pharmacy-finder/actions/workflows/build.yml/badge.svg)](https://github.com/Bartal-Mohamed-Amine/smart-pharmacy-finder/actions/workflows/build.yml)
 
----
+Photograph a prescription and see which pharmacies in Rabat and Salé have the medicines, nearest first. If something is out of stock, leave an email and get an alert when it is back.
 
-## 🚀 Team Roadmap Status
+A cloud computing project at UIR, built with Java 17, Spring Boot and five Azure services.
 
-- [x] **Step 1: Azure Setup** (Resource Group `rg-pharmacy-finder` in Spain Central, SQL Server, Document Intelligence, Communication Services)
-- [x] **Step 2: Azure SQL Database** (Tables: `pharmacies`, `medications`, `stock`, `requests` + Rabat/Salé seed data)
-- [x] **Step 3: Spring Boot Project & DB Connection** (Maven, Thymeleaf, JDBC, Azure SQL Driver)
-- [x] **Step 4: Document Intelligence** — Upload prescription image and extract medication names via Azure AI.
-- [x] **Step 5: Stock Search** — Query stock per medicine, split into Available & Unavailable, out-of-stock notification queue.
-- [x] **Step 6: Azure Maps Ranking** *(Member C)* — Rank available pharmacies by distance from patient location.
-- [x] **Step 7: Notifications** *(Member C)* — Send restock email alerts via Azure Communication Services.
-- [x] **Step 8: Deploy to App Service** *(Member D)* — Live on Azure App Service (`pharmacyfinder-bartal-app` in Spain Central).
+## How it works
 
-🌐 **Live Production URL:** [https://pharmacyfinder-bartal-app.azurewebsites.net](https://pharmacyfinder-bartal-app.azurewebsites.net)
-
----
-
-## ☁️ Live Cloud Pages
-* **Page 1 - Prescription Upload & OCR:** [https://pharmacyfinder-bartal-app.azurewebsites.net/upload](https://pharmacyfinder-bartal-app.azurewebsites.net/upload)
-* **Page 2 - Stock & Azure Maps Distance Ranking:** [https://pharmacyfinder-bartal-app.azurewebsites.net/results](https://pharmacyfinder-bartal-app.azurewebsites.net/results)
-* **Page 3 - Restock Simulation & Email Alerts:** [https://pharmacyfinder-bartal-app.azurewebsites.net/restock-simulation](https://pharmacyfinder-bartal-app.azurewebsites.net/restock-simulation)
-* **Pharmacies Directory (13 Rabat/Salé Pharmacies):** [https://pharmacyfinder-bartal-app.azurewebsites.net/pharmacies](https://pharmacyfinder-bartal-app.azurewebsites.net/pharmacies)
-
----
-
-## 🛠️ Tech Stack & Requirements
-
-* **Java 17** (Temurin / OpenJDK 17)
-* **Maven 3.8+**
-* **Spring Boot 3.3.5** (Spring Web, Thymeleaf, JDBC)
-* **Azure SQL Database** (Spain Central, `pharmacyfinder-bartal-2026.database.windows.net`, Basic 5 DTUs Tier)
-* **Azure Document Intelligence** (`doc-ital-formr`)
-* **Azure Maps** (Route Directions API & Distance Matrix)
-* **Azure Communication Services** (`pharmacyfinder-acs-bartal`)
-* **Azure App Service** (Linux B1, `pharmacyfinder-bartal-app` in Spain Central)
-
----
-
-## 📄 Test Prescriptions Included
-To test the OCR prescription scanning without a physical paper prescription, 3 realistic Moroccan medical prescriptions are included in the repository under [`sample_prescriptions/`](sample_prescriptions/):
-1. **`prescription_1_doliprane_amoxicillin_spasfon.png`** (Dr. Amina Benjelloun — Doliprane, Amoxicillin, Spasfon)
-2. **`prescription_2_ventoline_solupred_aerius.png`** (Dr. Karim Tazi — Ventoline, Solupred, Aerius)
-3. **`prescription_3_augmentin_kardegic_atorvastatin.png`** (Dr. Youssef El Mansouri — Augmentin, Kardegic, Atorvastatin)
-
----
-
-## 👥 Project Team (UIR)
-* **Mohamed Amine Bartal** (`mohamed-amine.bartal@uir.ac.ma`)
-* **Mohamed Raiss** (`mohamed.raiss@uir.ac.ma`)
-* **Israe Boukri** (`israe.boukri@uir.ac.ma`)
-
----
-
-## 🏃 Getting Started (For Team Members)
-
-### 1. Clone the repository
-```bash
-git clone <REPO_URL>
-cd smart-pharmacy-finder
+```mermaid
+flowchart LR
+    A[Prescription photo] --> B[Document Intelligence<br/>reads the text]
+    B --> C[Match against<br/>known medicines]
+    C --> D[(Azure SQL<br/>stock by pharmacy)]
+    D -->|in stock| E[Azure Maps<br/>driving distance and time]
+    D -->|out of stock| F[Email alert<br/>Communication Services]
 ```
 
-### 2. Run the application
+The app runs on Azure App Service. If Azure Maps does not answer, distances fall back to a straight-line estimate at 30 km/h, so results are always ranked.
+
+## Pages and API
+
+| URL | What it does |
+|---|---|
+| `/upload` | Scan a prescription |
+| `/results` | Available and unavailable medicines, ranked by distance |
+| `/restock-simulation` | Add stock and send the waiting alerts |
+| `/api/stock/search?medicines=Doliprane,Amoxicillin&lat=34.01&lon=-6.83` | The same search as JSON |
+| `/api/pharmacies` | All pharmacies as JSON |
+
+Three invented prescriptions to test with are in [`sample_prescriptions/`](sample_prescriptions/).
+
+## Run it
+
+You need Java 17, Maven and a SQL Server or Azure SQL database created with [`sql/schema.sql`](sql/schema.sql).
+
 ```bash
-mvn spring-boot:run
-```
-Or package and run the JAR:
-```bash
-mvn clean package -DskipTests
-java -jar target/smart-pharmacy-finder-0.0.1-SNAPSHOT.jar
+cp application-local.properties.example application-local.properties   # fill in the database
+mvn spring-boot:run                                                   # http://localhost:8080/upload
+mvn test
 ```
 
-### 3. Open in Browser
-* **Step 3 - Live Pharmacies List:** [http://localhost:8080](http://localhost:8080)
-* **Step 5 - Medicine Stock Search & Results:** [http://localhost:8080/results](http://localhost:8080/results)
-* **REST API - Stock Search:** [http://localhost:8080/api/stock/search?medicines=Doliprane,Amoxicillin,Ozempic](http://localhost:8080/api/stock/search?medicines=Doliprane,Amoxicillin,Ozempic)
-* **REST API - Pharmacies JSON:** [http://localhost:8080/api/pharmacies](http://localhost:8080/api/pharmacies)
+The Azure keys are optional. Without them, scanning and emails are switched off and distances use the fallback.
+In production, set the same values as environment variables: `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `DOCINTEL_ENDPOINT`, `DOCINTEL_KEY`, `MAPS_KEY`, `ACS_CONNECTION_STRING`, `ACS_SENDER`.
 
----
+## Limits
 
-## 🔑 Configuration Keys
-All Azure keys and connection strings are centralized in `src/main/resources/application.properties`.
+This is a demo. The restock page has no login, and medicine names are matched by exact text, so a misread letter is missed.
+
+## Team
+
+Mohamed Amine Bartal, Mohamed Raiss and Israe Boukri.
