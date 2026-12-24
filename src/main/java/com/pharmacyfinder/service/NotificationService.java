@@ -40,9 +40,9 @@ public class NotificationService {
             Integer requestId = (Integer) row.get("id");
 
             boolean success = emailService.sendMedicineBack(email, medicine);
-            // Mark as notified so we don't spam the patient
-            jdbc.update("UPDATE requests SET notified = 1 WHERE id = ?", requestId);
+            // Only a delivered alert is closed: a failed one is tried again next time
             if (success) {
+                jdbc.update("UPDATE requests SET notified = 1 WHERE id = ?", requestId);
                 sent++;
             }
         }
